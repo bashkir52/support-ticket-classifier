@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+*.dump
+~$*.docx

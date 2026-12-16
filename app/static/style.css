@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    max-width: 1050px;
+    margin: auto;
+    padding: 1rem;
+    font: 16px/1.45 system-ui, sans-serif;
+    color: #192233;
+    background: #f3f5f8;
+}
+
+header, .section-heading, .fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+}
+h1 { font-size: 1.65rem; margin: .4rem 0; }
+h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
+h3 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+section {
+    margin: .8rem 0;
+    padding: 1rem;
+    border: 1px solid #d9e0e9;
+    background: white;
+    overflow-x: auto;
+}
+
+.stack, label { display: grid; gap: .4rem; max-width: 36rem; }
+#login .stack { max-width: 22rem; }
+.fields { align-items: end; justify-content: start; margin: .6rem 0; }
+.fields label { flex: 1 1 10rem; min-width: 0; max-width: 23rem; }
+#filter-form label { flex-basis: 9rem; }
+.fields h3 { flex-basis: 100%; }
+.fields .check { display: flex; align-items: center; min-height: 2.35rem; }
+button, input:not([type="checkbox"]), textarea, select {
+    font: inherit;
+    min-width: 0;
+    padding: .35rem .55rem;
+    border: 1px solid #8593a5;
+    border-radius: .25rem;
+}
+button { width: fit-content; color: white; background: #2755a3; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+.secondary { color: #224b91; background: white; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #e1e6ed; padding: .45rem .55rem; }
+th { background: #f3f5f8; }
+.columns { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.ticket-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .85rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+#notice { padding: .6rem .8rem; background: #e3eefc; }
+#notice.error { color: #8d2424; background: #fceaea; }

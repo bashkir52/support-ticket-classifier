@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Техническая поддержка</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+<main>
+    <header>
+        <h1>Техническая поддержка</h1>
+        <div id="session" hidden>
+            <span id="session-name"></span>
+            <button id="logout" class="secondary">Выйти</button>
+        </div>
+    </header>
+    <p id="notice" role="status" hidden></p>
+
+    <section id="login">
+        <h2>Вход</h2>
+        <form id="login-form" class="stack" method="post">
+            <label>Логин <input name="login" autocomplete="username" maxlength="100" required></label>
+            <label>Пароль <input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+            <button>Войти</button>
+        </form>
+    </section>
+
+    <section id="client" hidden>
+        <h2>Новое обращение</h2>
+        <form id="ticket-form" class="stack">
+            <label>Опишите проблему
+                <textarea name="text" rows="4" required aria-describedby="ticket-hint"></textarea>
+            </label>
+            <small id="ticket-hint">От 10 до 5000 символов без пробелов по краям.</small>
+            <label>Влияние на работу <select name="impact"></select></label>
+            <button>Отправить обращение</button>
+        </form>
+    </section>
+
+    <section id="support" hidden>
+        <h2>Поиск и фильтры</h2>
+        <form id="filter-form" class="fields">
+            <label>Номер <input name="number" type="number" min="1"></label>
+            <label>Категория <select name="category_id"></select></label>
+            <label>Приоритет <select name="priority"></select></label>
+            <label>Очередь <select name="queue_id"></select></label>
+            <label>Статус <select name="status"></select></label>
+            <button>Найти</button>
+            <button id="reset-filters" formnovalidate class="secondary">Сбросить</button>
+        </form>
+    </section>
+
+    <section id="ticket-list" hidden>
+        <h2 id="ticket-list-title">Обращения</h2>
+        <div id="ticket-rows"></div>
+    </section>
+
+    <section id="ticket-card" aria-labelledby="ticket-title" hidden>
+        <div class="section-heading">
+            <h2 id="ticket-title" tabindex="-1"></h2>
+            <button id="close-ticket" class="secondary">Закрыть карточку</button>
+        </div>
+        <div id="ticket-content">
+            <p id="ticket-text" class="ticket-text"></p>
+            <div id="ticket-info"></div>
+        </div>
+        <div id="staff-detail" hidden>
+            <h3>Исходный прогноз</h3>
+            <div id="prediction"></div>
+            <form id="review-form" data-action="review" class="fields">
+                <label>Итоговая категория <select name="category_id" required></select></label>
+                <label>Причина исправления <input name="reason" maxlength="1000"></label>
+                <button>Сохранить категорию</button>
+            </form>
+            <form id="priority-form" data-action="priority" class="fields">
+                <label>Приоритет <select name="priority"></select></label>
+                <label>Причина изменения <input name="reason" maxlength="1000" required></label>
+                <button>Изменить приоритет</button>
+            </form>
+            <h3>История</h3>
+            <div id="ticket-history"></div>
+        </div>
+    </section>
+
+    <div id="admin" hidden>
+        <section>
+            <h2>Порог уверенности</h2>
+            <form id="threshold-form" data-resource="settings" class="fields">
+                <label>Порог от 0 до 1 <input name="confidence_threshold" type="number" min="0" max="1" step="any" required></label>
+                <button>Сохранить порог</button>
+            </form>
+        </section>
+        <section>
+            <h2>Категории</h2>
+            <form id="new-category" data-resource="categories" class="fields">
+                <label>Код <input name="code" maxlength="50" required></label>
+                <label>Название <input name="name" maxlength="150" required></label>
+                <label>Очередь <select name="queue_id" required></select></label>
+                <button>Добавить категорию</button>
+            </form>
+            <div id="category-rows"></div>
+            <form id="edit-category" data-resource="categories" class="fields" hidden>
+                <h3></h3>
+                <label>Название <input name="name" maxlength="150" required></label>
+                <label>Очередь <select name="queue_id" required></select></label>
+                <label class="check"><input name="is_active" type="checkbox"> Активна</label>
+                <button>Сохранить категорию</button>
+            </form>
+        </section>
+        <section>
+            <h2>Учётные записи</h2>
+            <form id="new-user" data-resource="users" class="fields" method="post">
+                <label>Имя <input name="display_name" maxlength="150" required></label>
+                <label>Логин <input name="login" maxlength="100" autocomplete="off" required></label>
+                <label>Пароль <input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+                <label>Роль <select name="role"></select></label>
+                <button>Создать учётную запись</button>
+            </form>
+            <div id="user-rows"></div>
+            <form id="edit-user" data-resource="users" class="fields" hidden>
+                <h3></h3>
+                <label>Роль <select name="role"></select></label>
+                <label class="check"><input name="is_blocked" type="checkbox"> Заблокирована</label>
+                <button>Сохранить учётную запись</button>
+            </form>
+        </section>
+        <section>
+            <h2>Статистика обращений</h2>
+            <div class="columns">
+                <div id="by-category"></div>
+                <div id="by-status"></div>
+            </div>
+        </section>
+        <section>
+            <h2>Журнал событий</h2>
+            <div id="event-rows"></div>
+        </section>
+    </div>
+</main>
+</body>
+</html>
